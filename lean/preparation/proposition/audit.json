@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero length the initial range is empty, so the empty list qualifies as the sole permutation of that length.",
+      "clause": "permutations",
+      "conclusion": "Each classical permutation has exactly one list representative of its length after subtracting one entrywise.",
+      "definitions": "A list permutation of the initial range contains each rank exactly once. Subtracting one converts the manuscript ranks bijectively.",
+      "dependencies": "Mathlib supplies natural numbers, initial list ranges and the list permutation relation used here.",
+      "hypotheses": "The basis requires this encoding for the ambient list and tests sortability only for pattern lists with this encoding.",
+      "nonvacuity": "The initial range is a valid list permutation at every natural length, including each positive length.",
+      "quantifiers": "The list length determines the rank alphabet for any candidate and any of its proper patterns.",
+      "scope_and_credit": "This indexing convention represents Vatter’s classical permutations in the basic definitions on pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty index set yields empty-pattern containment. An occurrence of the whole permutation is excluded by the strict length test.",
+      "clause": "proper-patterns",
+      "conclusion": "The occurrence condition detects precisely the classical proper patterns when used with the strict length test in the basis predicate.",
+      "definitions": "Increasing indices select a subsequence. Order equivalence for both directions of each comparison makes its standardized ranks equal to the test pattern.",
+      "dependencies": "Finite index types, list lookup and strict monotonicity implement the classical pattern definition over distinct entries.",
+      "hypotheses": "The basis predicate supplies rank validity for both lists and a strict length inequality for the tested pattern.",
+      "nonvacuity": "Every singleton is the standardized pattern of any chosen entry in a valid nonempty permutation.",
+      "quantifiers": "The containment witness chooses one strictly increasing map on positions and preserves all pairwise order comparisons.",
+      "scope_and_credit": "Vatter defines containment on page two by an order-isomorphic subsequence and uses this same order for the basis on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack has one legal insertion slot for every positive push bound. A shorter stack exposes only its existing insertion gaps.",
+      "clause": "push-rule",
+      "conclusion": "The rule consumes only the next input, inserts it at the selected position, and preserves other stack entries and the output counter.",
+      "definitions": "The zero-based slot is the length of the prefix above it. A stack with a given height has one insertion gap more than entries.",
+      "dependencies": "Splitting the list by concatenation encodes real insertion slots and retains the order on both sides of the new entry.",
+      "hypotheses": "The unread list must be nonempty. The prefix length must be strictly smaller than the insertion parameter.",
+      "nonvacuity": "With positive push bound and an unread input, choosing the empty prefix witnesses an insertion at the top.",
+      "quantifiers": "Each push witness chooses the unread head and a split of the current stack into entries above and below the insertion slot.",
+      "scope_and_credit": "This rule is the generalized push operation attributed to Michael D. Atkinson on page twenty-three of Vatter’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pattern for the starting stack forces an actual entry, so the empty stack cannot be popped and short stacks allow only existing entries.",
+      "clause": "pop-rule",
+      "conclusion": "The step deletes only the selected entry from the stack, preserves unread input and advances the output counter by one.",
+      "definitions": "The length of the prefix above the popped entry is its zero-based depth. The output counter stores the next required normalized rank.",
+      "dependencies": "Keeping only correct-next-output steps preserves existence of a successful run because emitted entries cannot be withdrawn or reordered.",
+      "hypotheses": "A selected entry must exist within the positive pop bound. Its equality with the next desired output rank is required on a successful sorting run.",
+      "nonvacuity": "For a singleton stack containing the expected rank, the empty prefix yields a pop at every positive pop bound.",
+      "quantifiers": "Each pop witness chooses the stack decomposition at an eligible depth and exposes the entry at that depth.",
+      "scope_and_credit": "Atkinson’s pop rule on page twenty-three permits any symbol at an eligible depth. The target restricts trajectories to those with identity output as on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity represents the zero-move successful run on the empty permutation. A nonempty input requires transitions.",
+      "clause": "successful-sort",
+      "conclusion": "The closure expresses exactly the existence of a run consuming the whole permutation and producing its increasing identity word.",
+      "definitions": "The states contain unread input, stack entries in top-first order and the next expected zero-based output rank.",
+      "dependencies": "The reflexive transitive closure of the two state transitions expresses finite runs, with no external sorting result imported.",
+      "hypotheses": "The input starts unread with an empty stack and counter zero. The finish state has empty input and stack and counter equal to the length.",
+      "nonvacuity": "For every positive pair, the identity permutation admits a run by pushing then popping each successive entry at the top.",
+      "quantifiers": "Each parameter pair and input list is assigned an existence predicate for a finite sequence of legal transitions.",
+      "scope_and_credit": "Vatter defines sorting as transformation to the identity on page nineteen and specifies Atkinson’s machine on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty inputs are sortable, hence absent from every basis. Full-length occurrences have no role in the proper-pattern test.",
+      "clause": "minimal-unsortable-basis",
+      "conclusion": "Requiring all valid shorter contained patterns to be sortable selects exactly the minimal permutations outside the class.",
+      "definitions": "The sortable class is hereditary because deleting moves for omitted entries only weakly decreases surviving depths and preserves the standardized output order.",
+      "dependencies": "Rank validity, classical containment and the reachability predicate define the actual avoidance basis in Mathlib set notation.",
+      "hypotheses": "A basis member must be a valid rank permutation and must fail to admit a successful sorting run.",
+      "nonvacuity": "Knuth’s single-stack criterion gives a concrete basis member, the classical pattern two-three-one at the ordinary stack.",
+      "quantifiers": "For each fixed parameter pair, set membership ranges over ambient lists and universally tests their valid shorter contained patterns.",
+      "scope_and_credit": "Vatter gives the minimal-outside definition on page three and explicitly asks about the bases of these sorting classes on page twenty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The previously settled cases with a parameter equal to one remain in the target. Their known finiteness makes the remaining range equivalent.",
+      "clause": "universal-finiteness",
+      "conclusion": "The positive direction asserts finiteness for every pair. A refutation must make that universal proposition false, for instance by giving a fixed pair with an infinite basis.",
+      "definitions": "Set finiteness applies to the whole basis associated with one pair. Any finite size can depend on that pair.",
+      "dependencies": "The only imported Lean module is Mathlib. The special-case literature justifies the scope discussion and is unnecessary to define this proposition.",
+      "hypotheses": "Both positive bounds are explicit. The target assumes neither equal parameters nor an a priori bound on permissible permutation lengths.",
+      "nonvacuity": "The ordinary stack has a singleton basis and the stack with both parameters two has the eight-member basis printed in the source.",
+      "quantifiers": "The outer two universal quantifiers range over independently chosen positive natural parameters, with finiteness asserted inside both.",
+      "scope_and_credit": "The target isolates Vatter’s explicit unnumbered question immediately before the broader numbered classification problem. Atkinson’s results concern the stated special cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0af154db09b77c71249f484e68161089b8bf32db59961fb3d448f8c2f739b2fa",
+  "repository": "lean4human/L4H-20261212-034745-E4F7-FiniteBasisForGeneralizedStackSorting",
+  "reviewer_operation": "site-review-TWmpshKCueNTj_hPd8TzYBz-mVqDEMbpZsvRPBh62Zw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second version of Vatter’s paper defines classical containment and bases on pages two and three, sorting to the identity on page nineteen, and Atkinson’s depth bounds on page twenty-three. The sentence immediately before Problem Five dot Ten on page twenty-seven asks explicitly about finiteness for all parameter pairs. The frozen target includes both independent positive bounds, both transitions, successful identity output, every proper pattern in the minimality condition, and finiteness of the resulting set for each pair. The partial cases on pages twenty-five and twenty-seven account for the boundary discussion. The broader numbered classification and subsequent generating-function questions are separately stated.",
+  "source_digest": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658",
+  "target_id": "proposition"
+}

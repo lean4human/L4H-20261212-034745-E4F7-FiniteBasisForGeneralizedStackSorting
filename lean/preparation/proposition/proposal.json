@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation of length $n$ is a word containing each of $1,\\ldots,n$ once, with the empty word allowed for $n=0$.",
+      "id": "permutations",
+      "lean_fragment": "let isPermutation (p : List ℕ) : Prop :=\n    p.Perm (List.range p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern is obtained by taking a subsequence and replacing its values with their relative ranks. A proper pattern has smaller length.",
+      "id": "proper-patterns",
+      "lean_fragment": "let occurs (q p : List ℕ) : Prop :=\n    ∃ f : Fin q.length → Fin p.length,\n      StrictMono f ∧\n        ∀ i j : Fin q.length, q.get i < q.get j ↔ p.get (f i) < p.get (f j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it may place the next unread input in any of the first $\\min(r,h+1)$ insertion positions counted from the top",
+      "id": "push-rule",
+      "lean_fragment": "    (∃ (x nextValue : ℕ) (unread above below : List ℕ),\n      above.length < r ∧\n        fromState = (x :: unread, above ++ below, nextValue) ∧\n        toState = (unread, above ++ (x :: below), nextValue))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or move any of the first $\\min(s,h)$ entries counted from the top to the output.",
+      "id": "pop-rule",
+      "lean_fragment": "    (∃ (nextValue : ℕ) (unread above below : List ℕ),\n      above.length < s ∧\n        fromState = (unread, above ++ (nextValue :: below), nextValue) ∧\n        toState = (unread, above ++ below, nextValue + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is sortable if some legal sequence of such moves consumes it and produces $1,\\ldots,n$ in order, leaving the stack empty.",
+      "id": "successful-sort",
+      "lean_fragment": "let sortable (r s : ℕ) (p : List ℕ) : Prop :=\n    Relation.ReflTransGen (step r s) (p, [], 0) ([], [], p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_{r,s}$ be its avoidance basis, the set of permutations outside $C_{r,s}$ whose every proper pattern belongs to $C_{r,s}$.",
+      "id": "minimal-unsortable-basis",
+      "lean_fragment": "{p : List ℕ | isPermutation p ∧ ¬ sortable r s p ∧\n      ∀ q : List ℕ, isPermutation q → q.length < p.length →\n        occurs q p → sortable r s q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is\n$$\n\\forall r,s\\in\\mathbb{Z}_{\\ge 1},\\qquad |B_{r,s}|<\\infty\n$$\ntrue?",
+      "id": "universal-finiteness",
+      "lean_fragment": "∀ r s : ℕ, 1 ≤ r → 1 ≤ s →\n    Set.Finite {p : List ℕ | isPermutation p ∧ ¬ sortable r s p ∧\n      ∀ q : List ℕ, isPermutation q → q.length < p.length →\n        occurs q p → sortable r s q}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
+  "reading": {
+    "en": {
+      "contribution": "The target represents sorting by finite sequences of depth-bounded stack operations and asks whether the resulting minimal unsortable permutations form a finite set for every positive pair of parameters.",
+      "credit": "Vincent Vatter explicitly asks the finite-basis question in the second version of his paper. Michael D. Atkinson introduced the generalized stacks and established the boundary cases and the basis when both parameters are two. Donald E. Knuth identified the ordinary-stack criterion. Jay Pantone obtained the enumeration for the stack with both parameters two, as reported by Vatter.",
+      "motivation": "A finite avoidance basis would describe sortability for each fixed Atkinson stack by a finite list of forbidden classical patterns. An infinite basis for one fixed stack would give minimal obstructions of unbounded length.",
+      "statement": "For positive integers $r$ and $s$, let $C_{r,s}$ be the class of permutations sortable by an $(r,s)$-stack. Let $B_{r,s}$ be its avoidance basis, the set of permutations outside $C_{r,s}$ whose every proper pattern belongs to $C_{r,s}$. Is\n$$\n\\forall r,s\\in\\mathbb{Z}_{\\ge 1},\\qquad |B_{r,s}|<\\infty\n$$\ntrue? Atkinson's results cover the cases $r=1$ or $s=1$, so the remaining question is equivalent to asking for finiteness for all $r,s\\ge 2$.",
+      "title": "Are the avoidance bases for all Atkinson stacks finite?"
+    },
+    "zh": {
+      "contribution": "目标把可排序性表示为由有限步合法操作实现的状态可达性，再用经典真模式定义极小不可排序排列，询问每一对正整数参数对应的这个集合是否有限。",
+      "credit": "Vincent Vatter 在论文第二版明确提出有限性问题。Michael D. Atkinson 引入广义栈，处理了有一个参数为一的情形并给出两个参数都为二时的基底。Donald E. Knuth 给出了普通栈的判据。Vatter 转述了 Jay Pantone 对两个参数都为二情形的计数结果。",
+      "motivation": "如果每种 Atkinson 广义栈的避模式基底都有限，每对固定参数的可排序性就能由有限个经典禁模式刻画。若某一对固定参数的基底无限，其极小不可排序排列的长度便无界。",
+      "statement": "对正整数 $r$ 和 $s$，令 $C_{r,s}$ 为可由 $(r,s)$ 栈排序的排列类。其避模式基底 $B_{r,s}$ 由所有不属于 $C_{r,s}$、但每个真模式都属于 $C_{r,s}$ 的排列组成。下述命题是否成立？\n$$\n\\forall r,s\\in\\mathbb{Z}_{\\ge 1},\\qquad |B_{r,s}|<\\infty\n$$\nAtkinson 的结果已经涵盖 $r=1$ 或 $s=1$ 的情形，因此余下的问题等价于问所有 $r,s\\ge 2$ 的基底是否都有限。",
+      "title": "Atkinson 广义栈的避模式基底都有限吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034745-E4F7-FiniteBasisForGeneralizedStackSorting",
+  "review_scope": {
+    "boundary_cases": "The empty list sorts by the empty run, short stacks expose only existing entries or gaps, and pairs with a parameter equal to one are covered by known special cases.",
+    "correspondence": {
+      "conclusion": "Each fixed pair has a finite set of minimal unsortable permutations in the classical pattern order.",
+      "correspondence": "Shifting all ranks down by one gives the exact list representation. Eligible positions translate to strict prefix-length bounds, and the output counter records the identity output.",
+      "definitions": "The target uses rank permutations, order-isomorphic subsequences, stack transitions with separately bounded depths, identity-output reachability and minimal obstructions.",
+      "hypotheses": "Both stack parameters are independently positive. The input is any finite classical permutation, and its machine starts with an empty stack.",
+      "reviewer": "site-review-TWmpshKCueNTj_hPd8TzYBz-mVqDEMbpZsvRPBh62Zw",
+      "scope": "The finite-basis question is independently stated on page twenty-seven. The adjacent broader classification and the separate enumeration questions have their own source locations.",
+      "source_statement": "The unnumbered sentence on page twenty-seven immediately before Problem Five dot Ten explicitly asks whether all generalized stack sorting bases are finite."
+    },
+    "dependencies": "The target imports Mathlib and defines the machine and its basis locally. Atkinson’s cited results establish special cases used to explain the literature scope.",
+    "domains": "The parameters are positive natural numbers. Permutations are finite lists of distinct successive ranks, and contained patterns use increasing maps between finite position sets.",
+    "nonvacuity": "There are valid inputs of every finite length and each positive pair sorts the identity. The ordinary stack already has a known minimal obstruction.",
+    "preparer": "site-publication-1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
+    "reviewer": "site-review-TWmpshKCueNTj_hPd8TzYBz-mVqDEMbpZsvRPBh62Zw",
+    "source_sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658",
+    "target_digest": "f099dc6f0335c7365a0e0cd9110ceac0cf3293ce8ff764701f1be4dbe252543f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Page 27, the sentence immediately preceding Problem Five dot Ten that asks whether all the bases are finite.",
+    "path": "README.md",
+    "prior_credit": "Michael D. Atkinson introduced the generalized stacks and proved the finite-basis results when either parameter is one and when both parameters are two. Vincent Vatter rederives the one-pop case and reports Jay Pantone’s enumeration for the stack with both parameters equal to two. Donald E. Knuth gave the classical stack criterion, the case with both parameters equal to one.",
+    "revision": "1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
+    "sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658"
+  },
+  "source_digest": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658",
+  "sources": {
+    "README.md": {
+      "sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isPermutation (p : List ℕ) : Prop :=\n    p.Perm (List.range p.length)\n  let occurs (q p : List ℕ) : Prop :=\n    ∃ f : Fin q.length → Fin p.length,\n      StrictMono f ∧\n        ∀ i j : Fin q.length, q.get i < q.get j ↔ p.get (f i) < p.get (f j)\n  let StackState := List ℕ × List ℕ × ℕ\n  let step (r s : ℕ) (fromState toState : StackState) : Prop :=\n    (∃ (x nextValue : ℕ) (unread above below : List ℕ),\n      above.length < r ∧\n        fromState = (x :: unread, above ++ below, nextValue) ∧\n        toState = (unread, above ++ (x :: below), nextValue)) ∨\n    (∃ (nextValue : ℕ) (unread above below : List ℕ),\n      above.length < s ∧\n        fromState = (unread, above ++ (nextValue :: below), nextValue) ∧\n        toState = (unread, above ++ below, nextValue + 1))\n  let sortable (r s : ℕ) (p : List ℕ) : Prop :=\n    Relation.ReflTransGen (step r s) (p, [], 0) ([], [], p.length)\n  ∀ r s : ℕ, 1 ≤ r → 1 ≤ s →\n    Set.Finite {p : List ℕ | isPermutation p ∧ ¬ sortable r s p ∧\n      ∀ q : List ℕ, isPermutation q → q.length < p.length →\n        occurs q p → sortable r s q}\n",
+    "state": "preparing",
+    "target_digest": "f099dc6f0335c7365a0e0cd9110ceac0cf3293ce8ff764701f1be4dbe252543f"
+  },
+  "target_id": "proposition"
+}
