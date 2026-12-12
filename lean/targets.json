@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034745-E4F7-FiniteBasisForGeneralizedStackSorting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $r$ and $s$, let $C_{r,s}$ be the class of permutations sortable by an $(r,s)$-stack. Let $B_{r,s}$ be its avoidance basis, the set of permutations outside $C_{r,s}$ whose every proper pattern belongs to $C_{r,s}$. Is\n$$\n\\forall r,s\\in\\mathbb{Z}_{\\ge 1},\\qquad |B_{r,s}|<\\infty\n$$\ntrue? Atkinson's results cover the cases $r=1$ or $s=1$, so the remaining question is equivalent to asking for finiteness for all $r,s\\ge 2$.",
+          "title": "Are the avoidance bases for all Atkinson stacks finite?",
+          "value": "A positive answer would characterize sortability for each generalized stack by avoidance of a finite list of classical patterns. A negative answer would exhibit a fixed pair of stack parameters with minimal unsortable permutations of unbounded length."
+        },
+        "zh": {
+          "statement": "对正整数 $r$ 和 $s$，令 $C_{r,s}$ 为可由 $(r,s)$ 栈排序的排列类。其避模式基底 $B_{r,s}$ 由所有不属于 $C_{r,s}$、但每个真模式都属于 $C_{r,s}$ 的排列组成。下述命题是否成立？\n$$\n\\forall r,s\\in\\mathbb{Z}_{\\ge 1},\\qquad |B_{r,s}|<\\infty\n$$\nAtkinson 的结果已经涵盖 $r=1$ 或 $s=1$ 的情形，因此余下的问题等价于问所有 $r,s\\ge 2$ 的基底是否都有限。",
+          "title": "Atkinson 广义栈的避模式基底都有限吗？",
+          "value": "若答案为是，每种广义栈的可排序性都可由有限个经典禁模式判定。若答案为否，则存在一对固定的栈参数，其极小不可排序排列的长度无界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "Page 27, the sentence immediately preceding Problem Five dot Ten that asks whether all the bases are finite.",
+        "path": "README.md",
+        "prior_credit": "Michael D. Atkinson introduced the generalized stacks and proved the finite-basis results when either parameter is one and when both parameters are two. Vincent Vatter rederives the one-pop case and reports Jay Pantone’s enumeration for the stack with both parameters equal to two. Donald E. Knuth gave the classical stack criterion, the case with both parameters equal to one.",
+        "revision": "1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
+        "sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658"
+      },
+      "state": "preparing",
+      "target_digest": "f099dc6f0335c7365a0e0cd9110ceac0cf3293ce8ff764701f1be4dbe252543f"
+    }
+  }
 }
