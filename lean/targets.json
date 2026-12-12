@@ -24,6 +24,30 @@
           "value": "若答案为是，每种广义栈的可排序性都可由有限个经典禁模式判定。若答案为否，则存在一对固定的栈参数，其极小不可排序排列的长度无界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list sorts by the empty run, short stacks expose only existing entries or gaps, and pairs with a parameter equal to one are covered by known special cases.",
+        "correspondence": {
+          "conclusion": "Each fixed pair has a finite set of minimal unsortable permutations in the classical pattern order.",
+          "correspondence": "Shifting all ranks down by one gives the exact list representation. Eligible positions translate to strict prefix-length bounds, and the output counter records the identity output.",
+          "definitions": "The target uses rank permutations, order-isomorphic subsequences, stack transitions with separately bounded depths, identity-output reachability and minimal obstructions.",
+          "hypotheses": "Both stack parameters are independently positive. The input is any finite classical permutation, and its machine starts with an empty stack.",
+          "reviewer": "site-review-TWmpshKCueNTj_hPd8TzYBz-mVqDEMbpZsvRPBh62Zw",
+          "scope": "The finite-basis question is independently stated on page twenty-seven. The adjacent broader classification and the separate enumeration questions have their own source locations.",
+          "source_statement": "The unnumbered sentence on page twenty-seven immediately before Problem Five dot Ten explicitly asks whether all generalized stack sorting bases are finite."
+        },
+        "dependencies": "The target imports Mathlib and defines the machine and its basis locally. Atkinson’s cited results establish special cases used to explain the literature scope.",
+        "domains": "The parameters are positive natural numbers. Permutations are finite lists of distinct successive ranks, and contained patterns use increasing maps between finite position sets.",
+        "evidence": {
+          "audit_sha256": "7fef8893537863721f97850f9daf52a3d118203e5b45aa946fa498c3804bcf3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0af154db09b77c71249f484e68161089b8bf32db59961fb3d448f8c2f739b2fa"
+        },
+        "nonvacuity": "There are valid inputs of every finite length and each positive pair sorts the identity. The ordinary stack already has a known minimal obstruction.",
+        "preparer": "site-publication-1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
+        "reviewer": "site-review-TWmpshKCueNTj_hPd8TzYBz-mVqDEMbpZsvRPBh62Zw",
+        "source_sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658",
+        "target_digest": "f099dc6f0335c7365a0e0cd9110ceac0cf3293ce8ff764701f1be4dbe252543f"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "1c5c6c9a5aa2c7d08ae9e6bc7c91774785df41e3",
         "sha256": "8bfba92a37f48c943ffcc4c1049bc8dbe001ed4087e6e4da7159b54b380d2658"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f099dc6f0335c7365a0e0cd9110ceac0cf3293ce8ff764701f1be4dbe252543f"
     }
   }
